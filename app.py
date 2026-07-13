@@ -237,7 +237,7 @@ if page == "🏠 Home":
             .groupby(
                 pd.Grouper(
                     key="Order Date",
-                    freq="M"
+                    freq="ME"
                 )
             )["Sales"]
 
@@ -806,7 +806,7 @@ elif page == "📈 Forecast Dashboard":
         .groupby(
             pd.Grouper(
                 key="Order Date",
-                freq="M"
+                freq="ME"
             )
         )["Sales"]
         .sum()
@@ -1015,7 +1015,7 @@ elif page == "🚨 Anomaly Detection":
 
     monthly = (
         filtered_df
-        .groupby(pd.Grouper(key="Order Date", freq="M"))["Sales"]
+        .groupby(pd.Grouper(key="Order Date", freq="ME"))["Sales"]
         .sum()
         .reset_index()
     )
